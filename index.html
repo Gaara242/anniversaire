@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Anniversaire!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .font-title {
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        .gold-text {
+            background: linear-gradient(to bottom, #fde047, #ca8a04);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-gray-100">
+
+    <!-- Élément Audio -->
+    <audio id="birthday-song" preload="auto">
+        <source src="./assets/music/misu ka likolo na cadre ya sentiments clip officielle disponible [h8BkB3YXZcs].mp3" type="audio/mpeg">
+        Votre navigateur ne supporte pas l'élément audio.
+    </audio>
+
+    <!-- Section d'accueil -->
+    <header class="relative h-screen flex flex-col items-center justify-center text-center p-6 overflow-hidden">
+        <!-- Décorations flottantes -->
+        <div class="absolute top-10 left-10 text-6xl floating opacity-30">💙</div>
+        <div class="absolute top-20 right-20 text-6xl floating opacity-30" style="animation-delay: 1s;">⚡</div>
+        <div class="absolute bottom-20 left-1/4 text-6xl floating opacity-30" style="animation-delay: 1.5s;">👑</div>
+        <div class="absolute bottom-10 right-10 text-6xl floating opacity-20" style="animation-delay: 2s;">🥂</div>
+        
+        <div class="z-10 glass-card p-10 md:p-16 rounded-3xl shadow-2xl max-w-3xl border-t border-blue-400/30">
+            <h1 class="text-6xl md:text-9xl font-title gold-text mb-4">HAPPY BIRTHDAY</h1>
+            <h2 class="text-4xl md:text-6xl font-title text-white mb-8">SEINSEI</h2>
+            <p class="text-xl md:text-2xl font-light mb-8 text-blue-100">Une nouvelle année de succès et d'aventures et de code commence aujourd'hui.</p>
+            <button onclick="startCelebration()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-10 rounded-xl transition duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(37,99,235,0.5)] uppercase tracking-widest">
+                Lancer les festivités 🎉
+            </button>
+            <p class="mt-4 text-xs text-blue-300/50 uppercase tracking-tighter">Cliquez pour activer le son et les confettis</p>
+        </div>
+        
+        <a href="#message" class="absolute bottom-10 animate-bounce text-blue-400">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </a>
+    </header>
+
+    <!-- Section Message replaced by video -->
+    <section id="message" class="py-20 px-6 max-w-4xl mx-auto">
+        <div class="glass-card p-8 md:p-12 rounded-3xl shadow-xl text-center border-l-4 border-blue-500">
+            <h2 class="text-3xl font-bold mb-6 text-blue-300 uppercase tracking-tighter">Force et Honneur, Seinsei</h2>
+            <video controls class="mx-auto rounded-2xl shadow-lg" style="width:100%;max-width:900px;aspect-ratio:4/3;height:auto;object-fit:cover;">
+                <source src="./assets/video/WhatsApp Video 2026-02-08 at 10.01.56.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la vidéo.
+            </video>
+            <p class="mt-6 text-sm text-gray-400">Si la vidéo ne se lance pas automatiquement, cliquez dessus pour la lancer.</p>
+        </div>
+    </section>
+
+        <section id="message" class="py-20 px-6 max-w-4xl mx-auto">
+        <div class="glass-card p-8 md:p-12 rounded-3xl shadow-xl text-center border-l-4 border-blue-500">
+            <h2 class="text-3xl font-bold mb-6 text-blue-300 uppercase tracking-tighter">Force et Honneur, Seinsei</h2>
+            <video controls class="mx-auto rounded-2xl shadow-lg" style="width:100%;max-width:900px;aspect-ratio:4/3;height:auto;object-fit:cover;">
+                <source src="./assets/video/WhatsApp Video 2026-02-08 at 10.05.30.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la vidéo.
+            </video>
+            <p class="mt-6 text-sm text-gray-400">Si la vidéo ne se lance pas automatiquement, cliquez dessus pour la lancer.</p>
+        </div>
+    </section>
+
+    <!-- Galerie de photos -->
+    <section class="py-10 px-6 max-w-6xl mx-auto">
+        <h2 class="text-4xl font-title text-center mb-12 text-blue-200">Le parcours d'un champion</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card overflow-hidden rounded-2xl group transition duration-500 hover:border-blue-500">
+                <div class="bg-slate-800 aspect-video flex items-center justify-center text-slate-500 italic">
+                    <img src="./assets/img/WhatsApp Image 2026-02-08 at 10.24.43.jpeg" alt="">
+                </div>
+                <div class="p-4 bg-slate-900/50">
+                    <p class="text-center font-bold text-blue-400 uppercase text-sm">Détermination</p>
+                </div>
+            </div>
+            <div class="glass-card overflow-hidden rounded-2xl group transition duration-500 hover:border-blue-500">
+                <div class="bg-slate-800 aspect-video flex items-center justify-center text-slate-500 italic">
+                    <img src="./assets/img/WhatsApp Image 2026-02-08 at 10.01.20.jpeg" alt="">
+                </div>
+                <div class="p-4 bg-slate-900/50">
+                    <p class="text-center font-bold text-blue-400 uppercase text-sm">Célébration</p>
+                </div>
+            </div>
+            <div class="glass-card overflow-hidden rounded-2xl group transition duration-500 hover:border-blue-500">
+                <div class="bg-slate-800 aspect-video flex items-center justify-center text-slate-500 italic">
+                    <img src="./assets/img/WhatsApp Image 2026-02-08 at 10.24.17.jpeg" alt="">
+                </div>
+                <div class="p-4 bg-slate-900/50">
+                    <p class="text-center font-bold text-blue-400 uppercase text-sm">Loyauté</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="py-16 text-center">
+        <p class="text-slate-500 uppercase tracking-[0.3em] text-sm mb-4">Édition Spéciale Anniversaire</p>
+        <div class="text-2xl cursor-pointer hover:scale-125 transition inline-block" onclick="launchConfetti()">
+            🔵 ⚪ ⚫
+        </div>
+        <p class="mt-8 text-xs text-slate-600">Conçu exclusivement pour Seinsei</p>
+    </footer>
+
+    <script>
+        // Fonction principale pour démarrer la fête (Musique + Confettis)
+        function startCelebration() {
+            const audio = document.getElementById('birthday-song');
+            audio.play().catch(error => {
+                console.log("La lecture automatique a été bloquée par le navigateur. Cliquez à nouveau.");
+            });
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            const count = 200;
+            const defaults = {
+                origin: { y: 0.7 },
+                zIndex: 1000
+            };
+
+            function fire(particleRatio, opts) {
+                confetti({
+                    ...defaults,
+                    ...opts,
+                    particleCount: Math.floor(count * particleRatio)
+                });
+            }
+
+            fire(0.25, {
+                spread: 26,
+                startVelocity: 55,
+                colors: ['#2563eb', '#1d4ed8', '#fbbf24']
+            });
+            fire(0.2, {
+                spread: 60,
+                colors: ['#ffffff', '#2563eb']
+            });
+            fire(0.35, {
+                spread: 100,
+                decay: 0.91,
+                scalar: 0.8,
+                colors: ['#2563eb', '#ca8a04']
+            });
+            fire(0.1, {
+                spread: 120,
+                startVelocity: 25,
+                decay: 0.92,
+                scalar: 1.2,
+                colors: ['#1e3a8a']
+            });
+            fire(0.1, {
+                spread: 120,
+                startVelocity: 45,
+                colors: ['#ca8a04']
+            });
+        }
+    </script>
+</body>
+</html>
